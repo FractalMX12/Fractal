@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FRACTAL · Miel de Origen</title>
+<meta name="description" content="Miel cruda de origen, ligeramente filtrada. Apis mellifera. Origen, trabajo artesanal y compromiso con las abejas.">
+<meta name="theme-color" content="#F7F3EB">
+<script>document.documentElement.className+=' js';</script>
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="FRACTAL · Miel de Origen">
+<meta property="og:description" content="Miel cruda, ligeramente filtrada, de origen trazable.">
+<meta property="og:image" content="assets/img/bottle-flowers.jpg">
+<meta property="og:locale" content="es_MX">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/CormorantGaramond-300-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/Inter-400-normal.woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fractal.css">
+
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Product","name":"FRACTAL Miel de Origen",
+"description":"Miel cruda de Apis mellifera, ligeramente filtrada, sin pasteurizar. Presentaciones de 400 y 1000 g.",
+"brand":{"@type":"Brand","name":"Fractal"},
+"image":"assets/img/bottle-flowers.jpg"}
+</script>
+</head>
+<body>
+
+<!-- ══ PRELOADER ══ -->
+<div class="intro" id="intro" aria-hidden="true">
+  <svg class="hex" viewBox="0 0 100 112" aria-hidden="true"><path d="M50 3 96 29v54L50 109 4 83V29Z"/></svg>
+</div>
+
+<!-- ══ PROGRESO ══ -->
+<div class="progress" id="progress" aria-hidden="true"><i></i></div>
+
+<!-- ══ NAV ══ -->
+<header class="nav" id="nav">
+  <a class="nav__brand" href="#top" aria-label="Fractal, Miel de Origen — inicio">
+    <svg class="hex" viewBox="0 0 100 112" aria-hidden="true"><path d="M50 3 96 29v54L50 109 4 83V29Z"/></svg>
+    <span><b>FRACTAL</b><small>MIEL DE ORIGEN</small></span>
+  </a>
+  <nav class="nav__links" aria-label="Principal">
+    <a href="#esencia">Esencia</a>
+    <a href="#origen">Origen</a>
+    <a href="#producto">El producto</a>
+    <a href="#abejas">Save the Bees</a>
+    <a href="#preguntas">Preguntas</a>
+  </nav>
+  <div class="nav__cta">
+    <a class="btn btn--light" href="#mayoreo">Contacto<svg width="13" height="9" viewBox="0 0 13 9" fill="none" aria-hidden="true"><path d="M8.4 1 12 4.5 8.4 8M12 4.5H0" stroke="currentColor" stroke-width="1.1"/></svg></a>
+    <button class="nav__burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <ul>
+    <li><a href="#esencia">Esencia</a></li>
+    <li><a href="#origen">Origen</a></li>
+    <li><a href="#producto">El producto</a></li>
+    <li><a href="#cata">Notas de cata</a></li>
+    <li><a href="#abejas">Save the Bees</a></li>
+    <li><a href="#preguntas">Preguntas</a></li>
+    <li><a href="#mayoreo">Contacto</a></li>
+  </ul>
+</div>
+
+<main id="top">
+
+<!-- ══════════ 01 · HERO ══════════ -->
+<section class="hero" data-sp="hero">
+  <div class="hero__media">
+    <video id="heroVideo" src="assets/video/hero.mp4" poster="assets/video/hero-poster.jpg"
+           autoplay muted loop playsinline preload="auto" aria-label="Botella de miel Fractal sobre piedra, con luz natural"></video>
+  </div>
+  <div class="hero__scrim"></div>
+
+  <div class="hero__inner">
+    <div class="hero__lockup">
+      <svg class="hex hex--draw" viewBox="0 0 100 112" aria-hidden="true" data-hexdraw><path d="M50 3 96 29v54L50 109 4 83V29Z"/></svg>
+      <h1 class="sr">Fractal · Miel de Origen</h1>
+      <span class="hero__word" aria-hidden="true">FRACTAL</span>
+      <span class="hero__sub" aria-hidden="true">Miel de Origen</span>
+    </div>
+  </div>
+
+  <div class="hero__cue" aria-hidden="true"><span>Desliza</span><i></i></div>
+
+  <div class="hero__marquee" aria-hidden="true">
+    <div class="marquee__track" id="marquee">
+      <span>Origen<span></span></span><span>Pureza</span><span>Trabajo artesanal</span><span>Save the Bees</span>
+      <span>Apis mellifera</span><span>Cruda · Ligeramente filtrada</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 02 · MANIFIESTO ══════════ -->
+<section class="section manifesto" id="esencia" data-sp="cover">
+  <div class="manifesto__bg" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <div class="manifesto__head">
+      <div>
+        <p class="eyebrow" data-reveal="fade">Nuestra esencia</p>
+        <h2 class="manifesto__title" data-reveal="fade">
+          <span class="line-mask"><span>PUREZA</span></span>
+          <span class="line-mask"><span style="--rev-d:110ms">ORIGEN</span></span>
+          <span class="line-mask"><span style="--rev-d:220ms">EQUILIBRIO</span></span>
+        </h2>
+      </div>
+
+      <div class="manifesto__copy">
+        <p class="lede" data-reveal style="--rev-d:80ms">
+          Creemos en el poder de lo natural, en la inteligencia de las abejas
+          y en el <strong>equilibrio perfecto</strong> que da vida a <strong>lo esencial</strong>.
+        </p>
+        <p class="lede" data-reveal style="--rev-d:160ms">
+          Nosotros no intervenimos con la miel: la acompañamos. La recibimos cruda de los
+          productores de Calakmul, la dejamos reposar y se filtra lo necesario para que
+          llegue al consumidor como recién salida del panal.
+        </p>
+      </div>
+    </div>
+
+    <figure class="manifesto__video">
+      <video id="selvaVideo" src="assets/video/selva.mp4" poster="assets/video/selva-poster.jpg"
+             muted loop playsinline preload="none" data-defer
+             aria-label="Vista aérea de los manglares de Campeche, el origen de la miel Fractal"></video>
+      <figcaption>Manglar y selva baja de Campeche, donde pecorean nuestras abejas.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ══════════ 03 · ORIGEN Y TRAZABILIDAD ══════════ -->
+<section class="origin" id="origen">
+  <div class="origin__scene" data-sp="sticky" data-steps="4" style="height:420svh">
+    <div class="origin__sticky">
+      <div class="origin__stage" aria-hidden="true">
+        <div class="origin__shot is-on" data-shot="0"><img src="assets/img/white-flowers.jpg" width="1672" height="941" alt=""></div>
+        <div class="origin__shot" data-shot="1"><img src="assets/img/comb-macro.jpg" width="1672" height="941" alt=""></div>
+        <div class="origin__shot" data-shot="2"><img src="assets/img/honey-macro.jpg" width="1672" height="941" alt=""></div>
+        <div class="origin__shot" data-shot="3"><img src="assets/img/bottle-seal.jpg" width="1800" height="1013" alt=""></div>
+      </div>
+
+      <div class="origin__content wrap">
+        <div class="origin__head">
+          <p class="eyebrow">Origen y trazabilidad</p>
+          <h2>De la flor al frasco,<br>sin intermediarios.</h2>
+        </div>
+
+        <div class="origin__steps">
+          <article class="step is-on" data-step="0">
+            <span class="step__n">01</span>
+            <div>
+              <h3>La floración</h3>
+              <p>La miel empieza mucho antes del panal. Cada cosecha nace de una floración concreta, en una temporada concreta: eso es lo que define su color, su aroma y su carácter.</p>
+            </div>
+          </article>
+          <article class="step" data-step="1">
+            <span class="step__n">02</span>
+            <div>
+              <h3>El panal</h3>
+              <p>Las abejas deshidratan el néctar hasta sellar la celda. Solo cosechamos panal operculado: miel madura, con la humedad que la naturaleza decidió, no la que conviene al calendario.</p>
+            </div>
+          </article>
+          <article class="step" data-step="2">
+            <span class="step__n">03</span>
+            <div>
+              <h3>Extracción en frío</h3>
+              <p>Sin calor, sin pasteurizar. La miel se extrae y se deja reposar para que decante por gravedad. Filtrado ligero: retiramos cera y restos de panal, conservamos polen y enzimas.</p>
+            </div>
+          </article>
+          <article class="step" data-step="3">
+            <span class="step__n">04</span>
+            <div>
+              <h3>Envasado y lote</h3>
+              <p>Se envasa a mano en botellas de vidrio (400 ó 1000 g), con tapa de corcho y cordón en la boquilla. Cada frasco lleva su lote, para que puedas rastrear de qué cosecha vino la miel que estás comiendo.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="origin__bar" aria-hidden="true"><i></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 04 · EL PRODUCTO ══════════ -->
+<section class="product" id="producto">
+  <div class="product__scene wrap" data-sp="sticky">
+    <div class="product__layout">
+
+      <div class="product__stickycol">
+        <svg class="hex product__hexframe" viewBox="0 0 100 112" aria-hidden="true"><path d="M50 3 96 29v54L50 109 4 83V29Z" stroke-width="1"/></svg>
+        <ol class="product__pasos" aria-hidden="true">
+          <li></li><li></li><li></li><li></li><li></li>
+        </ol>
+        <div class="product__tube">
+          <video id="productVideo" src="assets/video/product.mp4" poster="assets/video/product-poster.jpg"
+                 autoplay muted loop playsinline preload="metadata"
+                 aria-label="Detalle del frasco Fractal: vidrio, corcho y cordón"></video>
+          <div class="product__fill" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <div class="product__specs">
+        <article class="spec" data-reveal>
+          <span class="spec__num" aria-hidden="true">01</span>
+          <p class="eyebrow">El producto</p>
+          <h3>Miel de Origen<br><em>Apis mellifera</em></h3>
+          <p>Una sola miel, en dos tamaños. Vidrio grueso de 400 o 1000 gramos, con boca ancha para que la miel salga sin pelearse con el frasco.</p>
+          <div class="spec__meta"><span class="chip">400 g</span><span class="chip">1000 g</span><span class="chip">Vidrio</span><span class="chip">Corcho</span></div>
+        </article>
+
+        <article class="spec" data-reveal>
+          <span class="spec__num" aria-hidden="true">02</span>
+          <p class="spec__k">Sin pasteurizar</p>
+          <h3>Cruda,<br>de verdad.</h3>
+          <p>Pasteurizar la miel la vuelve transparente y estable en anaquel, y de paso apaga sus enzimas. Nosotros no lo hacemos. Nuestra miel nunca pasa de la temperatura de la colmena, así que conserva polen, enzimas y antioxidantes intactos.</p>
+          <p class="spec__dato"><b>35&nbsp;°C</b><span>Temperatura máxima en todo el proceso</span></p>
+          <figure class="spec__foto"><img src="assets/img/p-comb.jpg" width="1254" height="941" loading="lazy" decoding="async" alt="Panal lleno de miel en primer plano, con las celdas selladas"></figure>
+        </article>
+
+        <article class="spec" data-reveal>
+          <span class="spec__num" aria-hidden="true">03</span>
+          <p class="spec__k">Ligeramente filtrada</p>
+          <h3>Filtrada<br>apenas.</h3>
+          <p>Un filtrado grueso retira cera y restos de panal. Nada más. Lo que queda en suspensión —micropolen, burbujas, pequeñas partículas— no es un defecto: es la huella de que esta miel no pasó por un proceso de modificación molecular.</p>
+          <p class="spec__dato"><b>0</b><span>Aditivos, azúcares y conservadores</span></p>
+          <figure class="spec__foto spec__foto--der"><img src="assets/img/p-drop.jpg" width="1254" height="941" loading="lazy" decoding="async" alt="Gota de miel suspendida, translúcida a contraluz"></figure>
+        </article>
+
+        <article class="spec" data-reveal>
+          <span class="spec__num" aria-hidden="true">04</span>
+          <p class="spec__k">Cristalización</p>
+          <h3>Si se cristaliza,<br>está viva.</h3>
+          <p>La miel cruda cristaliza. Es glucosa organizándose, no miel echada a perder. Para volverla líquida basta con poner el frasco a baño María tibio, por debajo de 40&nbsp;°C. Nunca en el microondas.</p>
+          <p class="spec__dato"><b>&lt;&nbsp;40&nbsp;°C</b><span>Baño María para devolverle fluidez</span></p>
+          <figure class="spec__foto"><img src="assets/img/p-honey.jpg" width="1254" height="941" loading="lazy" decoding="async" alt="Miel ámbar en movimiento, con burbujas atrapadas en la masa"></figure>
+        </article>
+
+        <article class="spec" data-reveal>
+          <span class="spec__num" aria-hidden="true">05</span>
+          <p class="spec__k">Ritual</p>
+          <h3>Cómo se toma.</h3>
+          <p>En la cuchara, directo. Sobre pan con ricotta e higos. En avena reposada con yogurt y frutos rojos. Sobre quesos añejos. En infusiones ya tibias — nunca en agua hirviendo, para no apagar lo que la hace valiosa.</p>
+          <div class="spec__meta"><span class="chip">Desayuno</span><span class="chip">Quesos</span><span class="chip">Infusiones</span><span class="chip">Repostería</span></div>
+          <figure class="spec__foto spec__foto--der"><img src="assets/img/p-dipper.jpg" width="1254" height="941" loading="lazy" decoding="async" alt="Cuchara de madera vertiendo un hilo de miel sobre un platito"></figure>
+        </article>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ PACKSHOT ══ -->
+<section class="section packshot" data-sp="cover">
+  <div class="wrap">
+    <div class="packshot__grid">
+      <div class="packshot__stage" data-reveal="scale">
+        <div class="packshot__bottle">
+          <img src="assets/img/bottle-cutout.png" width="565" height="1400" loading="lazy" decoding="async"
+               alt="Frasco Fractal Miel de Origen: vidrio con etiqueta de papel, tapa de corcho y cordón">
+          <button class="hotspot hotspot--left" style="top:42%; left:18%" aria-label="Vidrio grueso de boca ancha"><i></i><b>Vidrio · boca ancha</b></button>
+          <button class="hotspot" style="top:8%; left:58%" aria-label="Tapón de corcho natural"><i></i><b>Corcho natural</b></button>
+          <button class="hotspot" style="top:25%; left:49%" aria-label="Cordón en la boquilla"><i></i><b>Cordón</b></button>
+          <button class="hotspot hotspot--left" style="top:76%; left:22%" aria-label="Etiqueta en papel algodón"><i></i><b>Papel algodón</b></button>
+        </div>
+      </div>
+
+      <div>
+        <p class="eyebrow" data-reveal="fade">Ficha</p>
+        <h2 class="display display--sm" data-reveal style="margin-top:1.1rem">Cada detalle<br>comunica el origen.</h2>
+        <p class="lede" data-reveal style="--rev-d:80ms; margin-top:1.4rem">
+          El frasco está diseñado para durar más que la miel que contiene.
+          Vidrio, papel, corcho y cordón: cuatro materiales, ninguno decorativo.
+        </p>
+
+        <dl class="facts" data-reveal style="--rev-d:140ms">
+          <div class="fact"><dt>Especie</dt><dd><em>Apis mellifera</em></dd></div>
+          <div class="fact"><dt>Proceso</dt><dd>Cruda · ligeramente filtrada</dd></div>
+          <div class="fact"><dt>Contenido neto</dt><dd>400 g · 1000 g</dd></div>
+          <div class="fact"><dt>Envase</dt><dd>Vidrio con corcho y cordón</dd></div>
+          <div class="fact"><dt>Conservación</dt><dd>Ambiente, lejos del sol</dd></div>
+          <div class="fact"><dt>Origen</dt><dd data-cfg="origen">Campeche, México</dd></div>
+        </dl>
+
+        <div class="cta-row" data-reveal style="--rev-d:200ms">
+          <a class="btn" href="#mayoreo">Quiero distribuirla<svg width="13" height="9" viewBox="0 0 13 9" fill="none" aria-hidden="true"><path d="M8.4 1 12 4.5 8.4 8M12 4.5H0" stroke="currentColor" stroke-width="1.1"/></svg></a>
+          <a class="btn btn--ghost" href="#cata">Notas de cata</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 05 · NOTAS DE CATA ══════════ -->
+<section class="section tasting" id="cata" data-sp="cover">
+  <div class="tasting__bg" aria-hidden="true">
+    <img src="assets/img/honey-macro.jpg" width="1672" height="941" loading="lazy" decoding="async" alt="">
+  </div>
+  <div class="wrap">
+    <div class="tasting__grid">
+      <div>
+        <p class="eyebrow" data-reveal="fade">Notas de cata</p>
+        <h2 data-reveal>Se cata<br>como un vino.</h2>
+        <p class="tasting__note" data-reveal style="--rev-d:100ms">
+          Una cucharadita a temperatura ambiente. Se deja fundir en el paladar antes de tragar:
+          primero llega el dulzor, después el aroma floral por vía retronasal, y al final
+          un dejo cálido que se queda.
+        </p>
+        <div class="tasting__pair" data-reveal style="--rev-d:180ms">
+          <span class="chip">Queso azul</span><span class="chip">Manchego añejo</span>
+          <span class="chip">Higos</span><span class="chip">Nueces</span>
+          <span class="chip">Pan de masa madre</span><span class="chip">Té negro</span>
+        </div>
+      </div>
+
+      <div class="scales" data-reveal="fade">
+        <div class="scale" style="--v:72; --rev-d:0ms"><div class="scale__row"><b>Dulzor</b><span>Redondo, sin filo</span></div><div class="scale__bar"><i></i></div></div>
+        <div class="scale" style="--v:58; --rev-d:90ms"><div class="scale__row"><b>Floral</b><span>Azahar y flor blanca</span></div><div class="scale__bar"><i></i></div></div>
+        <div class="scale" style="--v:44; --rev-d:180ms"><div class="scale__row"><b>Cuerpo</b><span>Denso, sedoso</span></div><div class="scale__bar"><i></i></div></div>
+        <div class="scale" style="--v:31; --rev-d:270ms"><div class="scale__row"><b>Acidez</b><span>Apenas perceptible</span></div><div class="scale__bar"><i></i></div></div>
+        <div class="scale" style="--v:66; --rev-d:360ms"><div class="scale__row"><b>Persistencia</b><span>Larga y cálida</span></div><div class="scale__bar"><i></i></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 06 · CERTIFICACIONES ══════════ -->
+<section class="certs">
+  <div class="wrap">
+    <div class="certs__row">
+      <div class="cert" data-reveal style="--rev-d:0ms">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 2.5 15 0 18M12 3c-2.5 2.6-2.5 15 0 18"/></svg>
+        <span data-cfg="cert-origen">Origen<br>Campeche</span>
+      </div>
+      <div class="cert" data-reveal style="--rev-d:70ms">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><path d="M12 3c3.6 4.6 5.5 7.6 5.5 10a5.5 5.5 0 1 1-11 0c0-2.4 1.9-5.4 5.5-10Z"/></svg>
+        <span>Pureza<br>certificada</span>
+      </div>
+      <div class="cert" data-reveal style="--rev-d:140ms">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" aria-hidden="true"><path d="M12 10.6c-2.4-3.5-7.6-3.9-7.6-1 0 2.3 4 3.2 6.4 2.2"/><path d="M12 10.6c2.4-3.5 7.6-3.9 7.6-1 0 2.3-4 3.2-6.4 2.2"/><path d="M12 10.4c1.9 0 3 1.6 3 3.6 0 2.7-1.6 5.4-3 6.6-1.4-1.2-3-3.9-3-6.6 0-2 1.1-3.6 3-3.6Z"/><path d="M9.3 14.2h5.4M9.6 17h4.8"/><path d="M10.7 9.1 9.4 7.2M13.3 9.1l1.3-1.9"/></svg>
+        <span>Cuidado<br>natural</span>
+      </div>
+      <div class="cert" data-reveal style="--rev-d:210ms">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 7.4v9.2M9.6 12.2l4.6-4.8M11 10.7l3.5 5.9"/></svg>
+        <span>Certificado<br>Kosher</span>
+      </div>
+      <div class="cert" data-reveal style="--rev-d:280ms">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><path d="M20 4c0 8.8-4.3 13.2-11 13.2H5.4C5.4 9 9.9 4.6 20 4Z"/><path d="M4 20c1.6-4.6 4.3-8 8.2-10.3"/></svg>
+        <span>Consciencia<br>y equilibrio</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 07 · SAVE THE BEES ══════════ -->
+<section class="section bees" id="abejas" data-sp="cover">
+  <div class="bees__bg" aria-hidden="true"><img src="assets/img/bee-flight.jpg" width="1672" height="941" loading="lazy" decoding="async" alt=""></div>
+  <div class="wrap">
+    <div class="bees__grid">
+      <div class="bees__seal" data-reveal="scale">
+        <img src="assets/brand/bees-seal-cream.png" width="882" height="900" loading="lazy" decoding="async" alt="Sello Save the Bees de Fractal">
+      </div>
+
+      <div>
+        <p class="eyebrow" data-reveal="fade" style="color:var(--miel-1)">Save the Bees</p>
+        <h2 data-reveal style="margin-top:1.2rem">Juntos protegemos<br>lo que nos da origen.</h2>
+        <div class="bees__copy">
+          <p data-reveal style="--rev-d:80ms">Con cada compra, apoyas directamente el cuidado de las abejas y la investigación para su preservación.</p>
+          <p data-reveal style="--rev-d:150ms">Una parte de tus compras se destina a <strong>programas de conservación, educación e investigación</strong> que ayudan a proteger a las abejas y nuestro planeta.</p>
+        </div>
+
+        <div class="bees__pillars">
+          <div data-reveal style="--rev-d:0ms"><b>Conservación</b><p>Apoyo directo a apiarios que mantienen colmenas sanas y hábitat florido.</p></div>
+          <div data-reveal style="--rev-d:90ms"><b>Educación</b><p>Contenido abierto sobre polinización y por qué una miel cruda importa.</p></div>
+          <div data-reveal style="--rev-d:180ms"><b>Investigación</b><p>Colaboración con proyectos que estudian la salud de <em>Apis mellifera</em>.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 08 · PREGUNTAS ══════════ -->
+<section class="section faq" id="preguntas">
+  <div class="wrap">
+    <div class="faq__grid">
+      <div>
+        <p class="eyebrow" data-reveal="fade">Preguntas</p>
+        <h2 class="display display--sm" data-reveal style="margin-top:1rem">Lo que<br>siempre nos<br>preguntan.</h2>
+      </div>
+
+      <div class="faq__list" data-reveal="fade">
+        <div class="qa">
+          <button class="qa__q" aria-expanded="false">Mi miel se cristalizó. ¿Se echó a perder?<i aria-hidden="true"></i></button>
+          <div class="qa__a"><div>No. Al contrario: es la prueba de que es miel cruda de verdad. La glucosa se organiza en cristales de forma natural, sobre todo por debajo de 20&nbsp;°C. Para devolverla a estado líquido, pon el frasco en baño María tibio (nunca arriba de 40&nbsp;°C) y revuelve. El microondas destruye enzimas: evítalo.</div></div>
+        </div>
+        <div class="qa">
+          <button class="qa__q" aria-expanded="false">¿Qué significa «cruda y ligeramente filtrada»?<i aria-hidden="true"></i></button>
+          <div class="qa__a"><div>Cruda quiere decir que nunca se calentó por encima de la temperatura de la colmena, así que conserva enzimas, polen y antioxidantes. Ligeramente filtrada quiere decir que solo pasó por un filtro grueso para quitar cera y restos de panal. La miel industrial se pasteuriza y se microfiltra: queda transparente, estable y mucho más pobre.</div></div>
+        </div>
+        <div class="qa">
+          <button class="qa__q" aria-expanded="false">¿Por qué cambia de color entre cosechas?<i aria-hidden="true"></i></button>
+          <div class="qa__a"><div>Porque cada cosecha viene de una floración distinta. El color, la densidad y el aroma dependen de qué flores había disponibles en esa temporada. Una miel que siempre se ve idéntica normalmente está estandarizada. Aquí la variación es parte del producto.</div></div>
+        </div>
+        <div class="qa">
+          <button class="qa__q" aria-expanded="false">¿Cuánto dura y cómo la guardo?<i aria-hidden="true"></i></button>
+          <div class="qa__a"><div>La miel no caduca en el sentido convencional: su baja humedad y acidez la hacen inhóspita para microorganismos. Guárdala a temperatura ambiente, lejos del sol y con el frasco bien cerrado. No la refrigeres: acelera la cristalización. Usa siempre cuchara seca.</div></div>
+        </div>
+        <div class="qa">
+          <button class="qa__q" aria-expanded="false">¿La pueden tomar niños pequeños?<i aria-hidden="true"></i></button>
+          <div class="qa__a"><div>No se recomienda dar miel —de ningún tipo, cruda o pasteurizada— a menores de 12 meses, por el riesgo de botulismo infantil. A partir del año, sin problema.</div></div>
+        </div>
+        <div class="qa">
+          <button class="qa__q" aria-expanded="false">¿Dónde la consigo?<i aria-hidden="true"></i></button>
+          <div class="qa__a"><div>Estamos abriendo canal. Por ahora la venta va por pedido directo y a través de tiendas seleccionadas. Si tienes un restaurante, hotel o tienda gourmet, escríbenos: hay lista de precios de mayoreo.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 09 · MAYOREO / CONTACTO ══════════ -->
+<section class="section trade" id="mayoreo" data-sp="cover">
+  <div class="wrap">
+    <div class="trade__grid">
+      <div>
+        <p class="eyebrow" data-reveal="fade">Mayoreo y contacto</p>
+        <h2 data-reveal>Para mesas<br>que sí distinguen.</h2>
+        <p class="lede" data-reveal style="--rev-d:80ms; margin-top:1.3rem">
+          Trabajamos con restaurantes, hoteles, cafeterías y tiendas gourmet que quieren
+          servir una miel con nombre y origen. Cuéntanos de tu proyecto y te mandamos
+          lista de precios, muestras y condiciones.
+        </p>
+
+        <ul class="trade__points" data-reveal style="--rev-d:150ms">
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="m2 8.4 4.2 4.2L14 4"/></svg><span>Lista de precios por volumen y condiciones de reposición.</span></li>
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="m2 8.4 4.2 4.2L14 4"/></svg><span>Muestras para catar antes de comprometer inventario.</span></li>
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="m2 8.4 4.2 4.2L14 4"/></svg><span>Material de marca y ficha técnica para tu equipo de piso.</span></li>
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="m2 8.4 4.2 4.2L14 4"/></svg><span>Etiqueta con lote trazable, cosecha por cosecha.</span></li>
+        </ul>
+      </div>
+
+      <form class="form" id="tradeForm" data-reveal="scale" novalidate>
+        <div class="form__row form__row--2">
+          <div class="field"><label for="f-name">Nombre</label><input id="f-name" name="nombre" type="text" autocomplete="name" required></div>
+          <div class="field"><label for="f-biz">Negocio</label><input id="f-biz" name="negocio" type="text" autocomplete="organization"></div>
+        </div>
+        <div class="form__row form__row--2">
+          <div class="field"><label for="f-mail">Correo</label><input id="f-mail" name="correo" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="f-tel">Teléfono</label><input id="f-tel" name="telefono" type="tel" autocomplete="tel"></div>
+        </div>
+        <div class="field">
+          <label for="f-type">Tipo de negocio</label>
+          <select id="f-type" name="tipo">
+            <option>Restaurante</option><option>Hotel</option><option>Cafetería</option>
+            <option>Tienda gourmet</option><option>Distribuidor</option><option>Otro</option>
+          </select>
+        </div>
+        <div class="field"><label for="f-msg">Cuéntanos</label><textarea id="f-msg" name="mensaje" rows="3" placeholder="Volumen estimado, ciudad, fechas…"></textarea></div>
+        <button class="btn btn--gold" type="submit" style="justify-content:center">Enviar solicitud<svg width="13" height="9" viewBox="0 0 13 9" fill="none" aria-hidden="true"><path d="M8.4 1 12 4.5 8.4 8M12 4.5H0" stroke="currentColor" stroke-width="1.1"/></svg></button>
+        <p class="form__status" id="tradeStatus" role="status" aria-live="polite"></p>
+        <p class="form__note">También puedes escribirnos directo por <a class="gold" href="https://wa.me/525526669258?text=Hola%2C%20los%20contacto%20desde%20el%20sitio%20de%20Fractal.%20Me%20interesa%20Miel%20de%20Origen." data-cfg-href="whatsapp" target="_blank" rel="noopener">WhatsApp</a>.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 10 · NEWSLETTER ══════════ -->
+<section class="section news">
+  <div class="wrap">
+    <div class="news__inner">
+      <img class="news__bee" src="assets/brand/bee-gold.png" width="845" height="562" loading="lazy" decoding="async" alt="" data-reveal="scale">
+      <p class="eyebrow eyebrow--center" data-reveal="fade">Lista de espera</p>
+      <h2 data-reveal>Avísame cuando<br>haya cosecha.</h2>
+      <p class="muted" data-reveal style="--rev-d:80ms">Escribimos poco: solo cuando abre una cosecha nueva, cuando hay restock o cuando pasa algo que vale la pena contar sobre las abejas.</p>
+      <form id="newsForm" data-reveal style="--rev-d:140ms" novalidate>
+        <label class="sr" for="n-mail">Correo electrónico</label>
+        <input id="n-mail" name="correo" type="email" placeholder="tu@correo.com" required>
+        <button class="btn" type="submit">Suscribirme</button>
+      </form>
+      <p class="form__status" id="newsStatus" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__top">
+      <div class="foot__brand">
+        <svg class="hex" viewBox="0 0 100 112" aria-hidden="true"><path d="M50 3 96 29v54L50 109 4 83V29Z"/></svg>
+        <b>FRACTAL</b><small>MIEL DE ORIGEN</small>
+        <p>Miel cruda de origen, envasada a mano, con una parte de cada compra destinada al cuidado de las abejas.</p>
+      </div>
+
+      <div>
+        <h5>Explorar</h5>
+        <ul>
+          <li><a href="#esencia">Esencia</a></li>
+          <li><a href="#origen">Origen</a></li>
+          <li><a href="#producto">El producto</a></li>
+          <li><a href="#cata">Notas de cata</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h5>Marca</h5>
+        <ul>
+          <li><a href="#abejas">Save the Bees</a></li>
+          <li><a href="#preguntas">Preguntas frecuentes</a></li>
+          <li><a href="#mayoreo">Mayoreo</a></li>
+          <li><a href="mailto:contacto@fractalritual.com" data-cfg-href="mailto">Contacto</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h5>Síguenos</h5>
+        <ul>
+          <li><a href="https://instagram.com/fractal.foods" data-cfg-href="instagram" data-cfg="instagram" target="_blank" rel="noopener">@fractal.foods</a></li>
+          <li><a href="https://wa.me/525526669258?text=Hola%2C%20los%20contacto%20desde%20el%20sitio%20de%20Fractal.%20Me%20interesa%20Miel%20de%20Origen." data-cfg-href="whatsapp" data-cfg="whatsapp" target="_blank" rel="noopener">+52 55 2666 9258</a></li>
+          <li><a href="mailto:contacto@fractalritual.com" data-cfg-href="mailto" data-cfg="email">contacto@fractalritual.com</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="foot__bottom">
+      <span>© <span id="year">2026</span> Fractal · Miel de Origen</span>
+      <nav>
+        <a href="#">Aviso de privacidad</a>
+        <a href="#">Términos</a>
+        <a href="#preguntas">Envíos</a>
+      </nav>
+      <span class="gold">Origen · Pureza · Trabajo artesanal</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/fractal.js"></script>
+</body>
+</html>
