@@ -5,7 +5,7 @@
 window.FRACTAL_CONFIG = {
 
   /* --- Contacto y redes --- */
-  email:     'contacto@fractalritual.com',
+  email:     'contacto@fractalfoods.com.mx',
   whatsapp:  '525526669258',           // lada país + número, sin + ni espacios
   whatsappTexto: '+52 55 2666 9258',   // como se muestra en pantalla
   whatsappMensaje: 'Hola, los contacto desde el sitio de Fractal. Me interesa Miel de Origen.',
