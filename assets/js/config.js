@@ -1,45 +1,32 @@
 /* ============================================================================
    FRACTAL — Configuración editable
    Todo lo que cambia sin tocar el diseño vive aquí.
+
+   Importante: de este archivo el sitio solo LEE cinco datos — email, whatsapp,
+   whatsappTexto, whatsappMensaje, instagramUsuario, instagram y origen. Son los
+   que viajan al HTML por los atributos data-cfg / data-cfg-href. El resto queda
+   abajo como referencia escrita y está marcado como tal.
    ========================================================================== */
 window.FRACTAL_CONFIG = {
 
-  /* --- Contacto y redes --- */
+  /* --- Contacto y redes  (esto sí se lee y se pinta en la página) --- */
   email:     'contacto@fractalfoods.com.mx',
   whatsapp:  '525526669258',           // lada país + número, sin + ni espacios
   whatsappTexto: '+52 55 2666 9258',   // como se muestra en pantalla
   whatsappMensaje: 'Hola, los contacto desde el sitio de Fractal. Me interesa Miel de Origen.',
   instagramUsuario: '@fractal.foods',
   instagram: 'https://instagram.com/fractal.foods',
-  sitio:     'https://www.fractalmieldeorigen.com',   // ⚠️ PENDIENTE: confirmar dominio
 
-  /* --- Producto  ⚠️ PENDIENTE: confirmar precio y región exacta --- */
-  origen:  'Campeche, México',
-  precio:  null,                       // ej. 480  → se muestra si se define
-  moneda:  'MXN',
+  /* --- Producto --- */
+  origen:  'Campeche, México',         // se lee: aparece en la ficha y en el sello de certificaciones
+                                       // ⚠️ PENDIENTE: confirmar si hay región o apiario más específico
 
-  /* --- Destino de los formularios ---------------------------------------
-     Mientras no haya backend, los formularios abren el cliente de correo.
-     Opciones:
-       'mailto'  → abre correo con los datos prellenados (default)
-       'endpoint'→ hace POST al valor de formEndpoint (Formspree, Basin, etc.)
-       'shopify' → alta de contacto en Shopify (requiere shopify.* configurado)
+  /* --- Referencia, no se lee ---------------------------------------------
+     Quedan anotados porque son los datos canónicos de la marca, pero ningún
+     script los consume: en el HTML las direcciones van escritas directas.
   --------------------------------------------------------------------- */
-  formMode: 'mailto',
-  formEndpoint: '',
-
-  /* --- Shopify (para cuando se conecte el e-commerce) --------------------
-     Solo hay que llenar esto y poner shopify.enabled = true.
-     El dominio y el token se sacan de:
-       Shopify admin → Settings → Apps → Develop apps → Storefront API
-     Nunca pongas aquí el Admin API token: solo el Storefront (público).
-  --------------------------------------------------------------------- */
-  shopify: {
-    enabled:  false,
-    domain:   '',                      // 'fractal-miel.myshopify.com'
-    token:    '',                      // Storefront API access token (público)
-    apiVersion: '2025-07',
-    productHandle: 'miel-de-origen-400g',
-    variantId: ''                      // gid://shopify/ProductVariant/000000
-  }
+  sitio:  'https://fractalfoods.com.mx',          // dominio canónico, el que sirve Vercel hoy.
+                                                 // Sin «www»: ese subdominio existe en el DNS pero el
+                                                 // certificado TLS no lo cubre todavía (ver DESPLIEGUE-VERCEL.txt).
+  tienda: 'https://fractalfoods.store/productos/' // tienda en línea; ahí viven los precios y el inventario
 };

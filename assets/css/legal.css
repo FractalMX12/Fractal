@@ -1,0 +1,56 @@
+/* ============================================================================
+   PÁGINA LEGAL — aviso de privacidad
+   Hoja pequeña, cargada solo aquí. Todo cuelga de [data-pagina="legal"], así
+   que no puede alcanzar al resto del sitio ni aunque se enlazara por error.
+   Lo único que importa en una página así es que se lea: medida corta,
+   interlínea generosa y jerarquía clara entre apartados.
+   ========================================================================== */
+[data-pagina="legal"]{ background:var(--bg) }
+
+.legal__hero{
+  padding:clamp(7rem,12vw,10rem) var(--gutter) clamp(2.4rem,5vw,3.4rem);
+  border-bottom:1px solid var(--rule);
+}
+.legal__hero .wrap{ display:grid; gap:.9rem }
+.legal__hero h1{
+  font-family:var(--display); font-weight:300; color:var(--cacao);
+  font-size:clamp(2.2rem,5vw,3.8rem); line-height:1.06; text-wrap:balance;
+}
+.legal__hero .sub{ font-family:var(--meta); font-size:.74rem; letter-spacing:.2em;
+  text-transform:uppercase; color:var(--oro-text) }
+.legal__hero p{ color:var(--ink-soft); max-width:42rem; line-height:1.7 }
+
+.legal{ padding-block:clamp(3rem,7vw,5rem) }
+.legal__cuerpo{ max-width:44rem; margin-inline:auto }
+.legal__cuerpo h2{
+  font-family:var(--display); font-weight:400; color:var(--cacao);
+  font-size:clamp(1.35rem,2.6vw,1.9rem); line-height:1.22;
+  margin-top:clamp(2.6rem,5vw,3.6rem); padding-top:clamp(1.4rem,3vw,2rem);
+  border-top:1px solid var(--rule); text-wrap:balance;
+}
+.legal__cuerpo h2:first-child{ margin-top:0; padding-top:0; border-top:0 }
+.legal__cuerpo h3{
+  font-family:var(--meta); font-size:.66rem; font-weight:600; letter-spacing:.2em;
+  text-transform:uppercase; color:var(--oro-text); margin-top:2.2rem;
+}
+.legal__cuerpo p{ color:var(--ink-soft); line-height:1.8; margin-top:1rem }
+.legal__cuerpo p.destacado{ color:var(--ink); font-weight:500 }
+.legal__cuerpo ul{ margin-top:1rem; display:grid; gap:.6rem; padding-left:0; list-style:none }
+.legal__cuerpo li{ color:var(--ink-soft); line-height:1.75; padding-left:1.5rem; position:relative }
+.legal__cuerpo li::before{
+  content:''; position:absolute; left:.25rem; top:.72em;
+  width:5px; height:5px; border:1px solid var(--oro); transform:rotate(45deg);
+}
+.legal__cuerpo a{ color:var(--oro-text); border-bottom:1px solid var(--rule) }
+.legal__cuerpo a:hover{ border-bottom-color:var(--oro-text) }
+
+/* Cierre: los datos del responsable, en bloque aparte */
+.legal__firma{
+  margin-top:clamp(3rem,6vw,4.4rem); padding:clamp(1.8rem,4vw,2.6rem);
+  border:1px solid var(--rule); border-radius:4px; background:var(--bg-alt);
+  display:grid; gap:.4rem;
+}
+.legal__firma b{ font-family:var(--meta); font-size:.62rem; font-weight:600;
+  letter-spacing:.2em; text-transform:uppercase; color:var(--cacao); margin-bottom:.4rem }
+.legal__firma span{ font-size:.92rem; color:var(--ink-soft); line-height:1.65 }
+.legal__firma .fecha{ font-family:var(--meta); font-size:.7rem; color:var(--ink-faint); margin-top:.9rem }

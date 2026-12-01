@@ -81,8 +81,7 @@ p{margin:0}
 .section{ padding-block:var(--section-y); position:relative }
 /* La barra fija mide ~70px: las secciones enlazadas reservan ese espacio al saltar. */
 section[id], .origin__scene{ scroll-margin-top:5.6rem }
-.grid{ display:grid; gap:clamp(2rem,4vw,4.5rem) }
-@media (min-width:900px){ .grid-2{ grid-template-columns:repeat(2,1fr) } }
+@media (min-width:900px){ }
 
 /* ---------- Tipografía de marca ---------- */
 .display{
@@ -99,15 +98,7 @@ section[id], .origin__scene{ scroll-margin-top:5.6rem }
   display:flex; align-items:center; gap:.9rem;
 }
 .eyebrow::after{ content:''; flex:0 0 3.2rem; height:1px; background:var(--rule) }
-.eyebrow--center{ justify-content:center }
-.eyebrow--center::before{ content:''; flex:0 0 3.2rem; height:1px; background:var(--rule) }
-
-.caps{
-  font-family:var(--meta); text-transform:uppercase;
-  letter-spacing:.24em; font-size:.7rem; font-weight:500;
-}
 .lede{ font-size:clamp(1.02rem,.5vw + .92rem,1.22rem); color:var(--ink-soft); max-width:46ch; line-height:1.78 }
-.muted{ color:var(--ink-soft) }
 .gold{ color:var(--oro-text) }
 
 /* ---------- Hexágono de marca ---------- */
@@ -131,9 +122,16 @@ section[id], .origin__scene{ scroll-margin-top:5.6rem }
 .btn:hover{ transform:translateY(-2px); box-shadow:0 14px 34px -14px rgba(63,46,35,.55) }
 .btn:active{ transform:translateY(0) }
 .btn--gold{ --bg-btn:var(--oro); --fg-btn:#fff }
-.btn--ghost{ --bg-btn:transparent; --fg-btn:var(--ink); border:1px solid var(--rule) }
-.btn--ghost:hover{ background:var(--oro); color:#fff; border-color:var(--oro) }
-.btn--light{ --bg-btn:var(--tierra-0); --fg-btn:var(--nat-4) }
+/* Comprar ahora: la salida a la tienda en línea. Blanco de verdad (#fff, no la
+   crema de marca) para que se lea como la acción principal sobre el video del
+   hero. El borde nace transparente y solo se colorea cuando el nav se vuelve
+   sólido: así el botón no cambia de tamaño al hacer scroll. */
+.btn--tienda{
+  --bg-btn:#fff; --fg-btn:var(--cacao);
+  border:1px solid transparent;
+  box-shadow:0 6px 22px -10px rgba(20,16,12,.55);
+}
+.nav.is-solid .btn--tienda{ border-color:var(--rule); box-shadow:0 2px 12px -7px rgba(63,46,35,.4) }
 .btn svg{ transition:transform .5s var(--ease-out) }
 .btn:hover svg{ transform:translateX(4px) }
 
@@ -194,7 +192,10 @@ section[id], .origin__scene{ scroll-margin-top:5.6rem }
   letter-spacing:.3em; color:var(--oro-text); margin-top:.3rem; line-height:1;
 }
 .nav__links{ display:none; gap:2.1rem }
-@media (min-width:1040px){ .nav__links{ display:flex } }
+/* 1200 y no 1040: con seis entradas los enlaces miden 612px y, sumados a la
+   marca y a los botones, no caben por debajo de ~1180. Hasta ahí manda el
+   menú desplegable, que las lleva todas. */
+@media (min-width:1200px){ .nav__links{ display:flex } }
 .nav__links a{
   font-family:var(--meta); font-size:.66rem; font-weight:500;
   letter-spacing:.2em; text-transform:uppercase; position:relative; padding-block:.35rem;
@@ -212,14 +213,16 @@ section[id], .origin__scene{ scroll-margin-top:5.6rem }
 @media (max-width:719px){
   .nav{ gap:1rem }
   .nav__cta .btn{ display:none }          /* vive en el menú */
+  /* Menos el de la tienda: es la acción principal y tiene que estar a la vista
+     junto al botón de menú, no escondida dentro de él. */
+  .nav__cta .btn--tienda{ display:inline-flex; padding:.62rem 1rem; font-size:.55rem; letter-spacing:.14em; gap:.5rem }
   .nav__brand .hex{ width:17px }
   .nav__brand b{ font-size:1rem; letter-spacing:.24em }
   .nav__brand small{ font-size:.42rem; letter-spacing:.24em }
 }
-.nav.is-solid .btn--light{ --bg-btn:var(--cacao); --fg-btn:var(--tierra-0) }
 
 .nav__burger{ display:grid; gap:5px; padding:.5rem; margin-right:-.5rem }
-@media (min-width:1040px){ .nav__burger{ display:none } }
+@media (min-width:1200px){ .nav__burger{ display:none } }
 .nav__burger i{ display:block; width:22px; height:1px; background:currentColor; transition:transform .45s var(--ease-out), opacity .3s }
 .nav__burger.is-open i:nth-child(1){ transform:translateY(6px) rotate(45deg) }
 .nav__burger.is-open i:nth-child(2){ opacity:0 }
@@ -413,69 +416,9 @@ section[id], .origin__scene{ scroll-margin-top:5.6rem }
   .manifesto__video{ aspect-ratio:4/3 }
   .manifesto__video figcaption{ font-size:.54rem; letter-spacing:.16em }
 }
-
-
-/* ==========================================================================
-   03 — ORIGEN / TRAZABILIDAD (escena sticky)
-   ========================================================================== */
-.origin{ background:var(--nat-4); color:var(--tierra-0); position:relative }
-.origin__scene{ position:relative }
-.origin__sticky{
-  position:sticky; top:0; height:100svh; display:grid; align-items:center;
-  overflow:clip; padding-top:clamp(4.6rem,9vh,6.4rem);
-}
 @media (max-width:860px){
-  .origin__sticky{ align-items:end; padding-bottom:clamp(2rem,6vh,4rem) }
-  .origin__head{ margin-bottom:clamp(1.2rem,3vh,2rem) }
-  .step p{ font-size:.86rem }
-  .origin__bar{ margin-top:1.4rem }
 }
-.origin__stage{ position:absolute; inset:0 }
-.origin__shot{
-  position:absolute; inset:0; opacity:0;
-  transition:opacity 1s var(--ease), transform 1.6s var(--ease-out);
-  transform:scale(1.08);
-}
-.origin__shot.is-on{ opacity:1; transform:scale(1) }
-.origin__shot img{ width:100%; height:100%; object-fit:cover }
-.origin__shot::after{
-  content:''; position:absolute; inset:0;
-  background:linear-gradient(100deg, rgba(30,46,30,.94) 0%, rgba(30,46,30,.86) 30%, rgba(30,46,30,.72) 52%, rgba(30,46,30,.2) 78%, rgba(30,46,30,.42) 100%);
-}
-@media (max-width:860px){ .origin__shot::after{ background:linear-gradient(180deg, rgba(30,46,30,.8) 0%, rgba(30,46,30,.62) 40%, rgba(30,46,30,.92) 100%) } }
-.origin__content{ position:relative; z-index:2; width:100%; }
-.origin__head{ max-width:min(100%, 43rem); margin-bottom:clamp(1.5rem,5vh,3.4rem) }
-.origin__head .eyebrow{ color:var(--miel-1) }
-.origin__head .eyebrow::after{ background:rgba(242,193,122,.4) }
-.origin__head h2{
-  font-family:var(--display); font-weight:300; line-height:1.04; margin-top:1.1rem;
-  /* La escena es sticky y de alto fijo: el titular cede tamaño cuando la ventana
-     es baja, para que los pasos no se corten por abajo. */
-  font-size:clamp(1.95rem, min(5.2vw, 9.6svh), 4.6rem);
-}
-
-.origin__steps{ display:grid; gap:0; max-width:min(100%, 43rem) }
-.step{
-  display:grid; grid-template-columns:auto 1fr; gap:1.4rem; align-items:start;
-  padding-block:clamp(.8rem, 2.1svh, 1.15rem); border-top:1px solid rgba(247,243,235,.16);
-  opacity:.34; transition:opacity .7s var(--ease);
-}
-.step:last-child{ border-bottom:1px solid rgba(247,243,235,.16) }
-.step.is-on{ opacity:1 }
-.step__n{
-  font-family:var(--meta); font-size:.66rem; letter-spacing:.18em; color:var(--miel-1);
-  padding-top:.42rem; min-width:2.4rem;
-}
-.step h3{ font-family:var(--display); font-weight:400; line-height:1.22;
-  font-size:clamp(1.22rem, min(2.5vw, 3.3svh), 1.95rem) }
-.step p{
-  color:rgba(247,243,235,.8); font-size:clamp(.9rem, 2.1svh, 1.04rem); line-height:1.62; margin-top:.45rem;
-  max-height:0; overflow:hidden; opacity:0;
-  transition:max-height .8s var(--ease-out), opacity .6s var(--ease), margin-top .6s var(--ease);
-}
-.step.is-on p{ max-height:clamp(5rem, 16svh, 9.5rem); opacity:1 }
-.origin__bar{ margin-top:clamp(1.1rem,2.6svh,2.4rem); height:1px; background:rgba(247,243,235,.16); position:relative; max-width:min(100%, 43rem) }
-.origin__bar i{ position:absolute; inset:0 auto 0 0; background:var(--miel-1); width:calc(var(--sp,0) * 100%) }
+@media (max-width:860px){ }
 
 /* ==========================================================================
    04 — PRODUCTO (video vertical sticky)
@@ -632,23 +575,7 @@ section[id], .origin__scene{ scroll-margin-top:5.6rem }
 .fact{ display:grid; grid-template-columns:1fr auto; gap:1rem; padding-block:.95rem; border-bottom:1px solid var(--rule-soft) }
 .fact dt{ font-family:var(--meta); font-size:.64rem; letter-spacing:.2em; text-transform:uppercase; color:var(--ink-faint) }
 .fact dd{ margin:0; font-family:var(--display); font-size:1.12rem; text-align:right }
-
-/* ==========================================================================
-   05 — NOTAS DE CATA
-   ========================================================================== */
-.tasting{ background:var(--cacao); color:var(--tierra-1); position:relative; overflow:clip }
-.tasting__bg{ position:absolute; inset:0; opacity:.46 }
-.tasting__bg img{ width:100%; height:112%; object-fit:cover; transform:translateY(calc(var(--p,.5) * -8%)) }
-.tasting__bg::after{ content:''; position:absolute; inset:0;
-  background:linear-gradient(105deg, var(--cacao) 26%, rgba(63,46,35,.86) 52%, rgba(63,46,35,.52) 100%),
-             linear-gradient(180deg, var(--cacao), rgba(63,46,35,0) 22%, rgba(63,46,35,0) 74%, var(--cacao)) }
-.tasting > .wrap{ position:relative; z-index:2 }
-.tasting__grid{ display:grid; gap:clamp(2.6rem,6vw,5rem) }
-@media (min-width:900px){ .tasting__grid{ grid-template-columns:.9fr 1.1fr; align-items:center } }
-.tasting h2{ font-family:var(--display); font-weight:300; font-size:clamp(2.3rem,5vw,4.2rem); line-height:1.04; margin-top:1.1rem }
-.tasting .eyebrow{ color:var(--miel-1) }
-.tasting .eyebrow::after{ background:rgba(242,193,122,.4) }
-.tasting__note{ color:rgba(233,225,212,.74); margin-top:1.4rem; max-width:40ch }
+@media (min-width:900px){ }
 .scales{ display:grid; gap:1.5rem }
 .scale{ display:grid; gap:.6rem }
 .scale__row{ display:flex; justify-content:space-between; align-items:baseline; gap:1rem }
@@ -660,8 +587,6 @@ section[id], .origin__scene{ scroll-margin-top:5.6rem }
   width:0; transition:width 1.5s var(--ease-out); transition-delay:var(--rev-d,0ms);
 }
 .is-in .scale__bar i{ width:calc(var(--v,50) * 1%) }
-.tasting__pair{ display:flex; flex-wrap:wrap; gap:.55rem; margin-top:2.4rem }
-.tasting__pair .chip{ border-color:rgba(233,225,212,.22); color:rgba(233,225,212,.82) }
 
 /* ==========================================================================
    06 — CERTIFICACIONES
@@ -738,42 +663,12 @@ section[id], .origin__scene{ scroll-margin-top:5.6rem }
 .trade__points{ display:grid; gap:1.05rem; margin-top:2rem; list-style:none; padding:0 }
 .trade__points li{ display:grid; grid-template-columns:auto 1fr; gap:.9rem; align-items:start; color:var(--ink-soft); font-size:.95rem }
 .trade__points svg{ width:15px; color:var(--oro); margin-top:.42rem; flex:none }
-
-.form{ display:grid; gap:1.05rem; background:var(--bg-alt); padding:clamp(1.6rem,3.5vw,2.6rem); border-radius:3px; box-shadow:0 30px 70px -48px rgba(63,46,35,.5) }
-.form__row{ display:grid; gap:1.05rem }
-@media (min-width:560px){ .form__row--2{ grid-template-columns:1fr 1fr } }
-.field{ display:grid; gap:.5rem }
-.field label{ font-family:var(--meta); font-size:.6rem; font-weight:500; letter-spacing:.2em; text-transform:uppercase; color:var(--ink-faint) }
-.field input,.field select,.field textarea{
-  font:inherit; font-size:.95rem; color:var(--ink); background:transparent;
-  border:0; border-bottom:1px solid var(--rule-soft); padding:.6rem 0; border-radius:0;
-  transition:border-color .4s var(--ease);
-}
-.field textarea{ resize:vertical; min-height:84px }
-.field input:focus,.field select:focus,.field textarea:focus{ outline:none; border-bottom-color:var(--oro) }
-/* Cierre del formulario: centrado bajo el botón, a un cuerpo que se lea de verdad. */
-.form__note{
-  font-family:var(--meta); font-size:.86rem; color:var(--ink-soft);
-  line-height:1.6; text-align:center; margin-top:.2rem;
-}
-.form__note a{ font-weight:500; border-bottom:1px solid var(--rule); transition:border-color .35s var(--ease) }
-.form__note a:hover{ border-bottom-color:var(--oro-text) }
-.form__status{ font-family:var(--meta); font-size:.74rem; color:var(--oro-text); min-height:1.2em; text-align:center }
+@media (min-width:560px){ }
 
 /* ==========================================================================
    10 — NEWSLETTER + FOOTER
    ========================================================================== */
 .cta-row{ display:flex; gap:.8rem; flex-wrap:wrap; margin-top:2.4rem }
-.news{ background:var(--bg); text-align:center; border-top:1px solid var(--rule-soft) }
-.news__inner{ display:grid; justify-items:center; gap:1.5rem; max-width:52ch; margin-inline:auto }
-.news__bee{ width:74px }
-.news h2{ font-family:var(--display); font-weight:300; font-size:clamp(1.9rem,4vw,3rem); line-height:1.1 }
-.news form{ display:flex; gap:.6rem; width:min(100%,460px); flex-wrap:wrap; justify-content:center }
-.news input{
-  flex:1 1 220px; font:inherit; font-size:.92rem; background:transparent; color:var(--ink);
-  border:0; border-bottom:1px solid var(--rule); padding:.8rem .2rem; text-align:center;
-}
-.news input:focus{ outline:none; border-bottom-color:var(--oro) }
 
 .foot{ background:var(--tinta); color:rgba(247,243,235,.62); padding-block:clamp(3.4rem,7vw,5rem) }
 .foot__top{ display:grid; gap:clamp(2.4rem,5vw,4rem) }
@@ -811,6 +706,177 @@ section[id], .origin__scene{ scroll-margin-top:5.6rem }
 
 .sr{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0 }
 
+
+/* ==========================================================================
+   XUNÁAN — puerta a la página de tisanas
+   Va sobre la crema a propósito: la sección anterior (Save the Bees) ya es
+   verde profundo, y repetir el fondo las fundiría en una sola mancha. El verde
+   entra solo como acento, para anticipar el mundo de la otra página.
+   ========================================================================== */
+.xunaan{
+  position:relative; display:grid; align-items:center;
+  grid-template-columns:1fr;
+  gap:clamp(2rem,5vw,3.6rem);
+  padding:clamp(2.8rem,6vw,4.6rem) clamp(1.8rem,5vw,4rem);
+  border:1px solid var(--rule); border-radius:4px;
+  background:var(--bg-alt); overflow:clip;
+}
+@media (min-width:860px){ .xunaan{ grid-template-columns:minmax(0,.62fr) minmax(0,1fr) } }
+
+/* Packshot del frasco. El fondo crema del panel va horneado en el archivo, no
+   fundido con mix-blend-mode: así los artefactos de compresión en el canto
+   quedan del mismo color que el panel y no se dibuja ningún recuadro. */
+.xunaan__art{
+  display:block; width:min(100%,280px); height:auto; justify-self:center;
+  transform:translateY(calc((var(--p,.5) - .5) * -14px));
+  will-change:transform;
+}
+.xunaan__art img{ display:block; width:100%; height:auto }
+.xunaan__texto{ display:grid; gap:1rem; justify-items:start; max-width:38rem }
+.xunaan__kicker{
+  font-family:var(--meta); text-transform:uppercase; font-weight:500;
+  font-size:.58rem; letter-spacing:.26em; color:#4A5C42;
+}
+.xunaan__nombre{
+  font-family:var(--display); font-weight:300; color:#3D4D37;
+  font-size:clamp(2.4rem,5.4vw,4.1rem); line-height:1; letter-spacing:.04em;
+}
+.xunaan__nombre small{
+  display:block; font-family:var(--meta); font-weight:400; text-transform:uppercase;
+  font-size:.56rem; letter-spacing:.3em; color:var(--ink-faint); margin-top:.85rem;
+}
+.xunaan__texto p{ color:var(--ink-soft); line-height:1.75; text-wrap:pretty }
+
+/* «Descúbrelas»: el único enlace de salida de esta página, así que se trata
+   como pieza propia y no como un botón más. La línea crece al pasar. */
+.xunaan__cta{
+  display:inline-flex; align-items:center; gap:.7rem; margin-top:.4rem;
+  font-family:var(--meta); font-size:.74rem; font-weight:600;
+  letter-spacing:.18em; text-transform:uppercase; color:#3D4D37;
+  padding-bottom:.45rem; position:relative;
+}
+.xunaan__cta::after{
+  content:''; position:absolute; left:0; right:0; bottom:0; height:1px;
+  background:#6B7F5E; transform:scaleX(.34); transform-origin:left;
+  transition:transform .5s var(--ease-out);
+}
+.xunaan__cta:hover::after, .xunaan__cta:focus-visible::after{ transform:scaleX(1) }
+.xunaan__cta svg{ transition:transform .4s var(--ease-out) }
+.xunaan__cta:hover svg{ transform:translateX(5px) }
+
+/* ==========================================================================
+   CONÓCENOS — mapa e Instagram
+   Fondo negro, como el pie, para que las dos ventanas de contenido ajeno
+   (mapa y red social) no compitan con la paleta de marca: sobre negro, lo que
+   entra de fuera se integra. El dorado entra solo en el hexágono, las líneas
+   de un píxel y las flechas; nada más.
+
+   Las dos tarjetas comparten estructura y el lienzo va a aspect-ratio 1, que es
+   lo que garantiza que midan igual sin depender del contenido. Además, una
+   rejilla de 3x3 de cuadrados es exactamente 1:1.
+   ========================================================================== */
+.conoce{ background:var(--tinta); color:var(--tierra-0); position:relative; overflow:clip }
+/* .eyebrow es flex con una línea de 3.2rem SOLO a la derecha, pensada para
+   alineación izquierda. Al centrar el elemento, el texto queda 3.2rem + 0.9rem
+   de hueco a la izquierda del eje. Se añade la línea simétrica para que lo que
+   se centre sea el texto y no el conjunto texto+línea. */
+.conoce .eyebrow{ color:var(--miel-1); justify-content:center }
+.conoce .eyebrow::before{ content:''; flex:0 0 3.2rem; height:1px; background:rgba(180,138,47,.4) }
+.conoce .eyebrow::after{ background:rgba(180,138,47,.4) }
+.conoce__head{ display:grid; gap:.9rem; justify-items:center; text-align:center; margin-bottom:clamp(2.6rem,6vw,4rem) }
+.conoce__head h2{
+  font-family:var(--display); font-weight:300; color:var(--tierra-0);
+  font-size:clamp(2.1rem,4.6vw,3.6rem); line-height:1.08; text-wrap:balance;
+}
+.conoce__head p{ color:rgba(247,243,235,.6); max-width:40rem; line-height:1.7 }
+
+.conoce__grid{ display:grid; gap:clamp(1.4rem,3vw,2.2rem); grid-template-columns:1fr }
+@media (min-width:900px){ .conoce__grid{ grid-template-columns:1fr 1fr } }
+
+.conoce__tarjeta{
+  display:flex; flex-direction:column;
+  border:1px solid rgba(180,138,47,.22); border-radius:4px;
+  background:#151312; overflow:clip;
+  transition:border-color .5s var(--ease);
+}
+.conoce__tarjeta:hover{ border-color:rgba(180,138,47,.42) }
+
+.conoce__cabeza{
+  display:flex; align-items:center; gap:.85rem;
+  padding:clamp(1.1rem,2.2vw,1.5rem) clamp(1.2rem,2.4vw,1.6rem);
+  border-bottom:1px solid rgba(180,138,47,.16);
+}
+.conoce__cabeza .hex{ width:19px; color:var(--oro); flex:none }
+.conoce__cabeza b{
+  font-family:var(--meta); font-size:.62rem; font-weight:600; letter-spacing:.2em;
+  text-transform:uppercase; color:var(--tierra-0);
+}
+.conoce__cabeza span{ font-family:var(--meta); font-size:.62rem; color:rgba(247,243,235,.45); margin-left:auto }
+
+/* El lienzo: aquí entra el mapa o la rejilla de Instagram. */
+.conoce__lienzo{ position:relative; aspect-ratio:1; background:#100F0E }
+.conoce__lienzo iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; display:block }
+
+/* Rejilla de publicaciones: 3x3 cuadrados = exactamente 1:1. */
+.conoce__ig{ position:absolute; inset:0; display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:rgba(180,138,47,.14) }
+.conoce__ig a, .conoce__ig div{ position:relative; background:#121110; overflow:hidden }
+/* <picture> es inline por defecto: sin esto la imagen no llena la celda. */
+.conoce__ig picture{ display:block; width:100%; height:100% }
+.conoce__ig img{ width:100%; height:100%; object-fit:cover; display:block;
+  transition:transform .7s var(--ease-out), opacity .4s var(--ease) }
+.conoce__ig a:hover img{ transform:scale(1.06); opacity:.88 }
+
+/* Hueco mientras no llegan los enlaces: el patrón hexagonal de marca, muy
+   apagado, y una etiqueta. Se ve intencionado, no roto. */
+.conoce__hueco{
+  position:absolute; inset:0; display:grid; place-items:center; gap:.7rem;
+  align-content:center; text-align:center; padding:1.5rem;
+  background:url('../brand/hex-pattern.svg') center/120px repeat;
+  background-color:#100F0E;
+}
+.conoce__hueco::before{ content:''; position:absolute; inset:0; background:#100F0E; opacity:.82 }
+.conoce__hueco > *{ position:relative }
+.conoce__hueco b{
+  font-family:var(--meta); font-size:.58rem; font-weight:500; letter-spacing:.22em;
+  text-transform:uppercase; color:var(--oro);
+}
+.conoce__hueco p{ font-family:var(--meta); font-size:.72rem; color:rgba(247,243,235,.38); line-height:1.6; max-width:24ch }
+
+.conoce__pie{
+  display:flex; align-items:center; justify-content:space-between; gap:1rem;
+  padding:clamp(1rem,2vw,1.35rem) clamp(1.2rem,2.4vw,1.6rem);
+  border-top:1px solid rgba(180,138,47,.16);
+}
+.conoce__pie small{ font-family:var(--meta); font-size:.68rem; color:rgba(247,243,235,.5); line-height:1.5 }
+.conoce__enlace{
+  display:inline-flex; align-items:center; gap:.55rem; flex:none;
+  font-family:var(--meta); font-size:.64rem; font-weight:600; letter-spacing:.18em;
+  text-transform:uppercase; color:var(--miel-1);
+}
+.conoce__enlace svg{ transition:transform .45s var(--ease-out) }
+.conoce__enlace:hover svg{ transform:translateX(4px) }
+
+/* ==========================================================================
+   LLAMADA DE MAYOREO POR WHATSAPP
+   Sustituye al formulario: la toma de pedidos pasó a la tienda en línea y el
+   mayoreo se atiende por conversación, no por bandeja de entrada.
+   ========================================================================== */
+.trade__cta{
+  display:grid; justify-items:start; align-content:center; gap:1.5rem;
+  padding:clamp(2.4rem,5vw,3.4rem) clamp(1.8rem,4vw,2.8rem);
+  border:1px solid var(--rule); border-radius:4px; background:var(--bg-alt);
+}
+.trade__cta h3{
+  font-family:var(--display); font-weight:300; color:var(--cacao);
+  font-size:clamp(1.6rem,3.2vw,2.3rem); line-height:1.12; text-wrap:balance;
+}
+.trade__cta p{ color:var(--ink-soft); line-height:1.72; max-width:34rem }
+.trade__cta .btn{ margin-top:.3rem }
+.trade__cta__pie{
+  font-family:var(--meta); font-size:.74rem; color:var(--ink-faint); line-height:1.6;
+}
+.trade__cta__pie a{ color:var(--oro-text); border-bottom:1px solid var(--rule) }
+.trade__cta__pie a:hover{ border-bottom-color:var(--oro-text) }
 
 /* ==========================================================================
    AJUSTES PARA MÓVIL
@@ -914,4 +980,23 @@ section[id], .origin__scene{ scroll-margin-top:5.6rem }
       rgba(0,0,0,.991) 15.3%,
       #000 17%);
   }
+}
+
+/* Xunáan en teléfono — la columna del dibujo se queda sin sitio al lado del
+   texto; pasa arriba y se encoge para no comerse la mitad de la pantalla. */
+@media (max-width:767px){
+  .xunaan{ padding:clamp(2.4rem,7vw,3rem) clamp(1.4rem,5vw,2rem); text-align:center }
+  .xunaan__art{ width:min(58%,200px) }
+  .xunaan__texto{ justify-items:center; margin-inline:auto }
+  .xunaan__texto p{ text-wrap:balance }
+}
+
+/* Comprar ahora en el nav móvil — hecha la cuenta: logo (110) + botón + menú
+   (30) más los huecos. Con flecha suma 314px y a 320px solo hay 280: se sale.
+   Sin flecha baja a 293, y con el sangrado corto a 274. Así entra en todas. */
+@media (max-width:719px){
+  .nav__cta .btn--tienda svg{ display:none }
+}
+@media (max-width:389px){
+  .nav__cta .btn--tienda{ padding:.55rem .8rem; font-size:.5rem; letter-spacing:.1em }
 }

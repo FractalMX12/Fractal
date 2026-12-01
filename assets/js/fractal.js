@@ -280,54 +280,6 @@
     track.innerHTML += track.innerHTML;   // duplicado para loop continuo
   }
 
-  /* ------------------------------------------------------------- forms --- */
-  function forms() {
-    function send(form, statusEl, subject, okMsg) {
-      var data = {};
-      new FormData(form).forEach(function (v, k) { data[k] = v; });
-
-      var mode = CFG.formMode || 'mailto';
-
-      if (mode === 'endpoint' && CFG.formEndpoint) {
-        statusEl.textContent = 'Enviando…';
-        fetch(CFG.formEndpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify(data)
-        }).then(function (r) {
-          statusEl.textContent = r.ok ? okMsg : 'No se pudo enviar. Escríbenos a ' + CFG.email;
-          if (r.ok) form.reset();
-        }).catch(function () {
-          statusEl.textContent = 'No se pudo enviar. Escríbenos a ' + CFG.email;
-        });
-        return;
-      }
-
-      // mailto: abre el cliente de correo con todo prellenado
-      var body = Object.keys(data).map(function (k) {
-        return k.charAt(0).toUpperCase() + k.slice(1) + ': ' + data[k];
-      }).join('\n');
-      location.href = 'mailto:' + CFG.email +
-        '?subject=' + encodeURIComponent(subject) +
-        '&body=' + encodeURIComponent(body);
-      statusEl.textContent = 'Abrimos tu correo con los datos listos. Solo dale enviar.';
-    }
-
-    var trade = $('#tradeForm');
-    if (trade) trade.addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (!trade.checkValidity()) { trade.reportValidity(); return; }
-      send(trade, $('#tradeStatus'), 'Solicitud de mayoreo · Fractal', 'Recibido. Te contestamos en menos de 48 h.');
-    });
-
-    var news = $('#newsForm');
-    if (news) news.addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (!news.checkValidity()) { news.reportValidity(); return; }
-      send(news, $('#newsStatus'), 'Lista de espera · Fractal', 'Listo, te avisamos en la próxima cosecha.');
-    });
-  }
-
   /* ------------------------------------------------------------- video --- */
   function videos() {
     var pending = [];
@@ -355,6 +307,11 @@
       var defer = v.hasAttribute('data-defer');
 
       var play = function () {
+        // Un video sin loop se queda en su último cuadro al terminar. Volver a
+        // llamar a play() lo rebobina, y el observador lo llama cada vez que el
+        // video reentra en pantalla. Con esta guarda el cuadro final se queda
+        // fijo. Los videos con loop nunca llegan a «ended»: para ellos no cambia nada.
+        if (v.ended) return;
         var p = v.play();
         if (p && p.catch) p.catch(function () { if (pending.indexOf(play) < 0) pending.push(play); });
       };
@@ -384,7 +341,6 @@
     pasosProducto();
     nav();
     faq();
-    forms();
     videos();
     reveals();
     hexDraw();
